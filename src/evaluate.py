@@ -31,4 +31,4 @@ def most_confused_pairs(logits, y, k=10, num_classes=102):
     cm = confusion_matrix(y.numpy(), logits.argmax(1).numpy(), labels=range(num_classes))
     np.fill_diagonal(cm, 0)
     flat = np.dstack(np.unravel_index(np.argsort(-cm.ravel())[:k], cm.shape))[0]
-    return [(int(a), int(b), int(cm[a, b])) for a, b in flat]  # (gercek, tahmin, sayi)
+    return [(int(a), int(b), int(cm[a, b])) for a, b in flat]  # (true class, predicted class, count)

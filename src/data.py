@@ -1,4 +1,4 @@
-"""Flowers102 (resmi split: train=1020, val=1020, test=6149)."""
+"""Flowers102 (official split: train=1020, val=1020, test=6149)."""
 import random
 from collections import defaultdict
 import torch
@@ -16,7 +16,7 @@ def build_transforms(aug="standard", img_size=224):
     elif aug == "standard":
         train_tf = T.Compose([T.RandomResizedCrop(img_size), T.RandomHorizontalFlip(),
                               T.ToTensor(), norm])
-    elif aug == "strong":  # Mixup/CutMix train.py icinde --mixup ile eklenir
+    elif aug == "strong":  # Mixup/CutMix is added in train.py via --mixup
         train_tf = T.Compose([T.RandomResizedCrop(img_size), T.RandomHorizontalFlip(),
                               T.RandAugment(num_ops=2, magnitude=9), T.ToTensor(), norm,
                               T.RandomErasing(p=0.25)])
@@ -26,7 +26,7 @@ def build_transforms(aug="standard", img_size=224):
 
 
 def few_shot_subset(ds, shots, seed):
-    """Her siniftan `shots` goruntu sec (few-shot egrisi uzantisi icin)."""
+    """Pick `shots` images per class (for the few-shot curve extension)."""
     labels = ds._labels
     by_cls = defaultdict(list)
     for i, y in enumerate(labels):

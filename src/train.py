@@ -1,6 +1,6 @@
-"""Ornek kullanim (Colab):
+"""Example usage (Colab):
 !python -m src.train --model resnet50 --mode finetune --aug standard --epochs 25 --seed 0 --name r50_ft_std_s0
-Test seti SADECE --final_test ile, en iyi val checkpoint'i uzerinde, bir kez calistirilir.
+The test set is evaluated ONLY once, with --final_test, on the best validation checkpoint.
 """
 import argparse, csv, os, time, json
 import torch, torch.nn as nn
@@ -18,11 +18,11 @@ def get_args():
     p.add_argument("--model", default="resnet50")
     p.add_argument("--mode", default="finetune", choices=["scratch", "linear", "finetune"])
     p.add_argument("--aug", default="standard", choices=["none", "standard", "strong"])
-    p.add_argument("--mixup", action="store_true", help="Mixup/CutMix (strong aug ablasyonu)")
+    p.add_argument("--mixup", action="store_true", help="Mixup/CutMix (strong augmentation ablation)")
     p.add_argument("--epochs", type=int, default=25)
     p.add_argument("--bs", type=int, default=32)
     p.add_argument("--lr_head", type=float, default=1e-3)
-    p.add_argument("--lr_backbone", type=float, default=1e-4)  # backbone < head (gerekcesini raporla)
+    p.add_argument("--lr_backbone", type=float, default=1e-4)  # backbone < head (justify this choice in the report)
     p.add_argument("--wd", type=float, default=1e-4)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--shots", type=int, default=None)
@@ -46,7 +46,7 @@ def main():
 
     groups = [{"params": head, "lr": a.lr_head}]
     if a.mode != "linear":
-        # scratch'te backbone da head ile ayni (yuksek) lr kullanir
+        # when training from scratch, the backbone uses the same (higher) lr as the head
         groups.append({"params": backbone, "lr": a.lr_head if a.mode == "scratch" else a.lr_backbone})
     opt = torch.optim.AdamW(groups, weight_decay=a.wd)
     sched = torch.optim.lr_scheduler.OneCycleLR(
@@ -57,7 +57,7 @@ def main():
 
     start, best, hist = 0, -1.0, []
     last = os.path.join(out, "last.pt")
-    if os.path.exists(last):  # Colab kopmasina karsi resume
+    if os.path.exists(last):  # resume after Colab disconnects
         ck = torch.load(last, map_location=dev)
         model.load_state_dict(ck["model"]); opt.load_state_dict(ck["opt"])
         sched.load_state_dict(ck["sched"]); start, best = ck["epoch"] + 1, ck["best"]
@@ -95,7 +95,7 @@ def main():
                "trainable_M": count_params(model, True) / 1e6, "train_time_s": t_train,
                "infer_ms": inference_time_ms(model, dev) if dev.type == "cuda" else None,
                "gpu": gpu_name(), "best_val_top1": best}
-    if a.final_test:  # test seti: sadece bir kez, en iyi val checkpoint'i ile
+    if a.final_test:  # test set: only once, with the best validation checkpoint
         model.load_state_dict(torch.load(os.path.join(out, "best.pt"), map_location=dev))
         lg, yt = predict(model, te, dev); m = compute_metrics(lg, yt)
         summary.update({"test_top1": m["top1"], "test_top5": m["top5"], "test_macro_f1": m["macro_f1"]})

@@ -1,6 +1,7 @@
 #!/bin/bash
-# Ana deney matrisi (3 seed). Her satir bagimsiz bir kosu; kesilirse --name ayni oldugu icin resume eder.
-# Colab'da: !bash src/run_all.sh   (OUT=/content/drive/MyDrive/comp482 ortam degiskeniyle)
+# Main experiment matrix (3 seeds). Each line is an independent run; if interrupted,
+# re-running resumes automatically because the run --name stays the same.
+# On Colab: !bash src/run_all.sh   (set OUT=/content/drive/MyDrive/comp482 as an env variable)
 OUT=${OUT:-runs}
 for SEED in 0 1 2; do
   python -m src.train --model small_cnn --mode scratch --aug standard --epochs 60 --seed $SEED --name small_cnn_scratch_s$SEED --out_dir $OUT

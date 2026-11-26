@@ -1,4 +1,4 @@
-# Colab'da torch/torchvision hazir gelir; surumleri rapora yaz.
+# torch/torchvision come preinstalled on Colab; report the versions in the paper.
 timm==1.0.11
 scikit-learn
 pandas

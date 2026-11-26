@@ -1,19 +1,19 @@
 import torch.nn as nn
 import timm
 
-# Raporda kullanilacak model isimleri -> timm isimleri
+# Model names used in the report -> timm names
 TIMM_NAMES = {
-    "resnet18": "resnet18",                # scratch alt sinir (veya pretrained)
+    "resnet18": "resnet18",                # scratch lower bound (or pretrained)
     "resnet50": "resnet50",
     "efficientnet_b0": "efficientnet_b0",
     "deit_small": "deit_small_patch16_224",
     "vit_base": "vit_base_patch16_224",
-    "mobilenetv3": "mobilenetv3_large_100",  # distillation uzantisi icin
+    "mobilenetv3": "mobilenetv3_large_100",  # for the distillation extension
 }
 
 
 class SmallCNN(nn.Module):
-    """Sifirdan egitilen kucuk CNN (alt sinir baseline)."""
+    """Small CNN trained from scratch (lower-bound baseline)."""
     def __init__(self, num_classes=102):
         super().__init__()
         def block(i, o):

@@ -16,7 +16,7 @@ def count_params(model, trainable_only=False):
 
 @torch.no_grad()
 def inference_time_ms(model, device, img_size=224, n=100, warmup=20):
-    """Tek goruntu (batch=1) icin ortalama inference suresi (ms). GPU tipini raporla!"""
+    """Mean inference time (ms) for a single image (batch=1). Report the GPU type!"""
     model.eval()
     x = torch.randn(1, 3, img_size, img_size, device=device)
     for _ in range(warmup):
