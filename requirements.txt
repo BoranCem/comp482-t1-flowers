@@ -1,0 +1,9 @@
+# Colab'da torch/torchvision hazir gelir; surumleri rapora yaz.
+timm==1.0.11
+scikit-learn
+pandas
+matplotlib
+seaborn
+grad-cam==1.5.4
+tqdm
+thop
