@@ -1,6 +1,6 @@
 # COMP482 Project 2 - T1: Fine-Grained Classification with Transfer Learning (Oxford 102 Flowers)
 
-Team: <Name Surname>, <Name Surname> | MEF University, Fall 2026
+Team: Boran Cem Goksu, Cem Alp Ozer | MEF University, Fall 2026
 
 ## Question
 How much do ImageNet pretraining and architecture choice (CNN vs. ViT) matter when only about 10 labeled images per class are available?
